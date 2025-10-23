@@ -1,0 +1,38 @@
+env: predprey
+
+env_args:
+  map_name: "hunt" # others can be found in mpe.py
+  continuous_actions: True
+  max_cycles: 400
+
+mask_flag: False
+global_state_flag: True     # Critic sieht globalen beobachtungsvektor
+opp_action_in_cc: True
+agent_level_batch_update: False
+# Logging & Evaluation
+log_level: "INFO"            # INFO bringt dir pro Iteration Logs
+evaluation_interval: 5       # evaluiere nach jeder Iteration
+checkpoint_freq: 10           # schreibe nach jeder Iteration einen Checkpoint
+
+algo_args:
+  use_gae: True
+  lambda: 1 #0.99 
+  kl_coeff: 0.2
+  batch_episode: 200               # vorher 20
+  train_batch_size: 16000          # sowieso immer batch_episodes*max_cycles
+  rollout_fragment_length: 1600    # wird immer abhängig von den workern gesetze
+  num_sgd_iter: 10  #10
+  lr: 0.0005  #0.0005
+  entropy_coeff: 0.01
+  clip_param: 0.3
+  vf_clip_param: 20.0
+  batch_mode: "complete_episodes"
+
+stop:
+  timesteps_total: 20000000
+  episode_reward_mean: 2000
+
+policy_mapping_info:
+  hunt:
+    share_policy: "all"
+
